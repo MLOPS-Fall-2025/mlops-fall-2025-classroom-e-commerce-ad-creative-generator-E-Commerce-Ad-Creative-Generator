@@ -1,0 +1,77 @@
+# Application Configuration
+app:
+  name: "E-Commerce Ad Creative Generator"
+  version: "1.0.0"
+  description: "MLOps pipeline for generating ad creatives"
+
+# Model Configuration
+model:
+  name: "t5-small"
+  max_length: 512
+  num_beams: 5
+  temperature: 0.7
+  do_sample: true
+  model_path: "./models"
+  checkpoint_dir: "./checkpoints"
+
+# Training Configuration
+training:
+  batch_size: 8
+  learning_rate: 5e-5
+  num_epochs: 3
+  gradient_accumulation_steps: 4
+  warmup_steps: 100
+  save_steps: 500
+  eval_steps: 500
+  logging_steps: 100
+
+# Data Configuration
+data:
+  csv_path: "./data/products.csv"
+  feature_store_path: "./data/feature_store"
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  max_samples: null  # null means use all data
+
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+  timeout: 30
+  max_request_size: 10485760  # 10MB
+
+# MLflow Configuration
+mlflow:
+  tracking_uri: "http://localhost:5000"
+  experiment_name: "ad-creative-generator"
+  registry_uri: "models:/"
+
+# Kubernetes Configuration
+kubernetes:
+  namespace: "mlops"
+  deployment_name: "ad-creative-api"
+  service_name: "ad-creative-service"
+  replicas: 2
+  min_replicas: 2
+  max_replicas: 10
+  target_cpu: 70
+
+# Monitoring Configuration
+monitoring:
+  metrics_port: 8001
+  prometheus_port: 9090
+  scrape_interval: 15s
+
+# Airflow Configuration
+airflow:
+  dag_folder: "./airflow/dags"
+  default_args:
+    owner: "mlops-team"
+    depends_on_past: false
+    email_on_failure: false
+    email_on_retry: false
+    retries: 1
+    retry_delay_minutes: 5
+
